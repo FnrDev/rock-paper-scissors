@@ -13,32 +13,40 @@ let computerChoice
 let message
 
 /*-------------------------------- Functions --------------------------------*/
-function play(event) {
-    computerChoice = choices[Math.floor(Math.random() * 3)]
-    playerChoice = event.target.id
 
+function getPlayerChoise(event) {
+    playerChoice = event.target.id
+}
+
+function getComputerChoice() {
+    computerChoice = choices[Math.floor(Math.random() * 3)]
+}
+
+function compareChoice() {
     // tie 
     if (playerChoice === computerChoice) {
-        console.log('TIE Game!')
         message = 'Tie Game!'
     } else if (playerChoice === 'rock' && computerChoice === 'scissors') {
-        console.log('You win!')
         message = 'You win!'
     } else if (playerChoice === 'scissors' && computerChoice === 'paper') {
-        console.log('You win!')
         message = 'You win!'
     } else if (playerChoice === 'paper' && computerChoice === 'rock') {
-        console.log('You win!')
         message = 'You win!'
     } else {
-        console.log('You lose!')
         message = 'You lose!'
     }
+}
 
+function displayResult() {
     resultDisplayEl.innerHTML = `${message}, You picked <b>${playerChoice}</b> and computer picked <b>${computerChoice}</b>`
+}
 
-    console.log('Player choice ', playerChoice)
-    console.log('Computer choice ', computerChoice)
+function play(event) {
+    getComputerChoice()
+    getPlayerChoise(event)
+
+    compareChoice()
+    displayResult()
 }
 
 /*----------------------------- Event Listeners -----------------------------*/
